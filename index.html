@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Udaar Academy Digital Hala Campus - Mark Sheet System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. NEUMORPHISM LOGIN SCREEN ==================== -->
+  <section id="login-screen" class="login-wrapper">
+    <div class="neu-card">
+      <div class="neu-logo">
+        <svg viewBox="0 0 100 100" width="64" height="64">
+          <defs>
+            <linearGradient id="aksGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4e8cff"/>
+              <stop offset="100%" stop-color="#38d39f"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="#0f172a"/>
+          <path d="M28 65 L45 30 L62 65 M34 54 L56 54" stroke="url(#aksGrad)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="50" y="82" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Poppins">AKS</text>
+        </svg>
+      </div>
+
+      <h2 class="neu-title" id="auth-heading">Udaar Academy</h2>
+      <p class="neu-subtitle" id="auth-sub">Digital Hala Campus Portal</p>
+
+      <form id="login-form" class="neu-form">
+        <div class="neu-input-group">
+          <i class="fa-regular fa-user"></i>
+          <input type="text" id="login-username" placeholder="username" value="admin" required />
+        </div>
+
+        <div class="neu-input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="login-password" placeholder="password" value="1234" required />
+        </div>
+
+        <p id="login-error" class="error-msg"></p>
+
+        <button type="submit" class="neu-btn" id="auth-btn">Login</button>
+      </form>
+
+      <p class="neu-footer">
+        <span id="forgot-link">Forgot password?</span> or <strong id="toggle-signup">Sign Up</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAIN PURPLE & WHITE DASHBOARD ==================== -->
+  <section id="dashboard-screen" class="dashboard-container hidden">
+    
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <!-- Left Purple Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <span class="small-label">Dashboard</span>
+          <h1>Mark Sheet<br>Management<br>System</h1>
+        </div>
+
+        <nav class="sidebar-menu">
+          <button class="menu-item active" data-tab="profile-tab">
+            <i class="fa-regular fa-user"></i>
+            <span>Student Profile</span>
+          </button>
+
+          <button class="menu-item" data-tab="entry-tab">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Add / Edit Marks</span>
+            <span class="badge" id="subject-count-badge">9</span>
+          </button>
+
+          <button class="menu-item" data-tab="students-tab">
+            <i class="fa-regular fa-folder-open"></i>
+            <span>All Students</span>
+            <span class="badge" id="student-count-badge">1</span>
+          </button>
+
+          <button class="menu-item" data-tab="subjects-tab">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Subjects Setup</span>
+            <span class="badge">100</span>
+          </button>
+
+          <button class="menu-item" data-tab="preview-tab" id="sidebar-preview-btn">
+            <i class="fa-solid fa-award"></i>
+            <span>Marksheet Preview</span>
+          </button>
+
+          <button class="menu-item" data-tab="settings-tab">
+            <i class="fa-solid fa-gear"></i>
+            <span>Campus Settings</span>
+          </button>
+
+          <button class="menu-item logout-btn" id="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-plant">
+        <svg viewBox="0 0 160 150" width="120" height="110">
+          <path d="M55 150 L45 105 C42 90 118 90 115 105 L105 150 Z" fill="#e9e4f5"/>
+          <path d="M80 95 C75 60 45 45 35 25 C55 30 75 50 80 85 Z" fill="#b8addd"/>
+          <path d="M80 95 C85 55 115 35 130 20 C110 25 88 50 80 85 Z" fill="#9d8ec9"/>
+          <path d="M80 95 C80 50 80 25 80 10 C70 30 72 60 80 95 Z" fill="#d3c9ee"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header & Search -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-toggle" class="icon-circle-btn" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h2 id="page-title">Student Profile</h2>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <input type="text" id="search-student-input" placeholder="Search Roll No / Name..." />
+            <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <button class="notif-btn" id="quick-preview-top" title="Preview Mark Sheet">
+            <i class="fa-solid fa-print"></i>
+            <span class="dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: STUDENT PROFILE & OVERVIEW -->
+      <div id="profile-tab" class="tab-panel active">
+        <div class="card profile-hero-card">
+          <div class="profile-avatar-wrap">
+            <img id="display-photo" src="https://ui-avatars.com/api/?name=Aks+Ali&background=d8d0f0&color=4a3f78&size=200" alt="Student Photo" />
+          </div>
+
+          <div class="profile-details">
+            <div class="profile-name-row">
+              <h3 id="display-name">Aks Ali</h3>
+              <button class="edit-icon-btn" onclick="switchTab('entry-tab')" title="Edit Student"><i class="fa-regular fa-pen-to-square"></i></button>
+            </div>
+            <ul class="info-list">
+              <li><i class="fa-solid fa-id-card"></i> Roll Number : <strong id="display-roll">UA-2026-01</strong></li>
+              <li><i class="fa-solid fa-user-tie"></i> Father Name : <strong id="display-father">Muhammad Ali</strong></li>
+              <li><i class="fa-solid fa-chalkboard"></i> Class & Section : <strong id="display-class">10th - Section A</strong></li>
+              <li><i class="fa-regular fa-calendar"></i> Exam Date : <strong id="display-date">13/12/2026</strong></li>
+              <li><i class="fa-solid fa-building-columns"></i> Campus : <strong>Udaar Academy Digital Hala Campus</strong></li>
+            </ul>
+
+            <div class="quick-badges">
+              <span class="circle-social"><i class="fa-solid fa-percent"></i></span>
+              <span class="circle-social"><i class="fa-solid fa-graduation-cap"></i></span>
+              <span class="circle-social"><i class="fa-solid fa-star"></i></span>
+              <button class="primary-pill-btn" onclick="openFullMarksheet()">
+                <i class="fa-solid fa-eye"></i> Preview Full Mark Sheet
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="middle-grid">
+          <div class="card subjects-card">
+            <h3>Subject Marks Breakdown</h3>
+            <div id="profile-marks-timeline" class="timeline-list"></div>
+            <button class="outline-pill-btn" onclick="switchTab('entry-tab')">Edit Marks / Add Subject</button>
+          </div>
+
+          <div class="right-stack">
+            <div class="card summary-card">
+              <h3>Result Summary</h3>
+              <p class="muted-label">Overall Score Status</p>
+              <div class="score-box">
+                <span id="summary-obtained">765</span> / <span id="summary-total">900</span>
+              </div>
+              <div class="grade-pills">
+                <span class="pill-tag pill-green" id="summary-percent">85.00%</span>
+                <span class="pill-tag pill-purple" id="summary-grade">Grade: A+</span>
+                <span class="pill-tag pill-blue" id="summary-status">PASSED</span>
+              </div>
+            </div>
+
+            <div class="card purple-highlight-card">
+              <h3>Official Mark Sheet</h3>
+              <ul class="check-list">
+                <li><i class="fa-solid fa-check"></i> AKS Official Vector Logo</li>
+                <li><i class="fa-solid fa-check"></i> Udaar Academy Hala Campus</li>
+                <li><i class="fa-solid fa-check"></i> Auto Percentage & Grade</li>
+                <li><i class="fa-solid fa-check"></i> Compact Print Ready</li>
+              </ul>
+              <button class="pink-pill-btn" onclick="openFullMarksheet()">Preview & Print Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ADD / EDIT STUDENT & MARKS FORM -->
+      <div id="entry-tab" class="tab-panel hidden">
+        <div class="card form-card">
+          <div class="card-header-flex">
+            <h3>Student Details & Marks Entry</h3>
+            <button type="button" class="outline-pill-btn" id="new-student-reset-btn">+ New Student</button>
+          </div>
+
+          <form id="student-data-form">
+            <input type="hidden" id="edit-student-id" />
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Student Full Name *</label>
+                <input type="text" id="inp-name" placeholder="e.g. Aks Ali" required />
+              </div>
+
+              <div class="form-group">
+                <label>Father Name *</label>
+                <input type="text" id="inp-father" placeholder="e.g. Muhammad Ali" required />
+              </div>
+
+              <div class="form-group">
+                <label>Roll Number *</label>
+                <input type="text" id="inp-roll" placeholder="e.g. UA-2026-01" required />
+              </div>
+
+              <div class="form-group">
+                <label>Class *</label>
+                <input type="text" id="inp-class" placeholder="e.g. 10th / Inter" required />
+              </div>
+
+              <div class="form-group">
+                <label>Section *</label>
+                <input type="text" id="inp-section" placeholder="e.g. Section A" required />
+              </div>
+
+              <div class="form-group">
+                <label>Exam / Issue Date *</label>
+                <input type="date" id="inp-date" required />
+              </div>
+
+              <div class="form-group full-width">
+                <label>Upload Student Picture</label>
+                <input type="file" id="inp-photo" accept="image/*" />
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="card-header-flex">
+              <h3>Enter Marks (Out of Fixed Total)</h3>
+              <button type="button" class="small-purple-btn" onclick="switchTab('subjects-tab')">+ Add / Edit Subjects</button>
+            </div>
+
+            <div id="marks-inputs-container" class="marks-grid"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-pill-btn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Student Record
+              </button>
+              <button type="button" class="pink-pill-btn" id="save-and-preview-btn">
+                <i class="fa-solid fa-print"></i> Save & Preview Mark Sheet
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: ALL STUDENTS LIST -->
+      <div id="students-tab" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header-flex">
+            <h3>Registered Students Records</h3>
+            <button class="primary-pill-btn" onclick="prepareNewStudent()">+ Add Student</button>
+          </div>
+          <div class="table-responsive">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Roll No</th>
+                  <th>Name</th>
+                  <th>Class / Sec</th>
+                  <th>Obtained / Total</th>
+                  <th>%</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SUBJECTS & FIXED MARKS MANAGEMENT -->
+      <div id="subjects-tab" class="tab-panel hidden">
+        <div class="card">
+          <h3>Manage Subjects & Total Marks</h3>
+          <p class="muted-label">Default 9 subjects are fixed at 100 marks each. You can add new subjects or edit total marks below.</p>
+          
+          <form id="add-subject-form" class="inline-subject-form">
+            <input type="text" id="new-sub-name" placeholder="Subject Name (e.g. Sindhi)" required />
+            <input type="number" id="new-sub-total" value="100" min="10" max="500" placeholder="Total Marks" required />
+            <button type="submit" class="primary-pill-btn">Add Subject</button>
+          </form>
+
+          <div id="subjects-manage-list" class="subjects-manage-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: COMPACT ONE-SCREEN CERTIFICATE MARK SHEET PREVIEW -->
+      <div id="preview-tab" class="tab-panel hidden">
+        <div class="preview-toolbar no-print">
+          <button class="outline-pill-btn" onclick="switchTab('profile-tab')">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+          </button>
+          <button class="pink-pill-btn" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print / Save Full-Size PDF
+          </button>
+        </div>
+
+        <!-- COMPACT DOCUMENT MARKSHEET (NO SIDE SCROLL, FITS CLEANLY LIKE CERTIFICATE) -->
+        <div id="printable-marksheet" class="marksheet-paper">
+          <div class="ms-outer-border">
+            <div class="ms-inner-border">
+              
+              <!-- Header with AKS Custom Logo & Institute Name -->
+              <header class="ms-header">
+                <div class="ms-logo-box">
+                  <svg viewBox="0 0 120 120" width="76" height="76">
+                    <defs>
+                      <linearGradient id="goldPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#5b4b8a"/>
+                        <stop offset="100%" stop-color="#8b6fc0"/>
+                      </linearGradient>
+                      <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#f3d06b"/>
+                      </linearGradient>
+                    </defs>
+                    <polygon points="60,5 110,32 110,88 60,115 10,88 10,32" fill="url(#goldPurple)" stroke="url(#goldTrim)" stroke-width="4"/>
+                    <circle cx="60" cy="60" r="38" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <path d="M38 72 L55 34 L72 72 M44 60 L66 60" stroke="#f3d06b" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="60" y="92" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="2" font-family="Poppins">AKS</text>
+                  </svg>
+                </div>
+
+                <div class="ms-title-block">
+                  <h1 id="ms-institute-name">Udaar Academy Digital Hala Campus</h1>
+                  <p class="ms-tagline">Excellence in Modern IT, Science & Academic Education</p>
+                  <div class="ms-doc-badge">OFFICIAL STATEMENT OF MARKS</div>
+                </div>
+
+                <div class="ms-photo-box">
+                  <img id="ms-student-photo" src="" alt="Student" />
+                </div>
+              </header>
+
+              <!-- Student Particulars Grid -->
+              <section class="ms-student-info">
+                <div class="ms-info-row">
+                  <span><strong>Student Name:</strong> <u id="ms-name">Aks Ali</u></span>
+                  <span><strong>Roll No:</strong> <u id="ms-roll">UA-2026-01</u></span>
+                </div>
+                <div class="ms-info-row">
+                  <span><strong>Father's Name:</strong> <u id="ms-father">Muhammad Ali</u></span>
+                  <span><strong>Class / Sec:</strong> <u id="ms-class-sec">10th - Section A</u></span>
+                </div>
+                <div class="ms-info-row">
+                  <span><strong>Session:</strong> <u>Annual Exam 2026</u></span>
+                  <span><strong>Issue Date:</strong> <u id="ms-date">13/12/2026</u></span>
+                </div>
+              </section>
+
+              <!-- Compact Full-Fit Marks Table (Zero Horizontal Scroll) -->
+              <table class="ms-table">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Subject</th>
+                    <th>Max</th>
+                    <th>Pass</th>
+                    <th>Obt.</th>
+                    <th>%</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ms-table-body"></tbody>
+                <tfoot>
+                  <tr class="ms-total-row">
+                    <td colspan="2"><strong>GRAND TOTAL</strong></td>
+                    <td id="ms-grand-total"><strong>900</strong></td>
+                    <td id="ms-pass-total"><strong>297</strong></td>
+                    <td id="ms-grand-obtained"><strong>765</strong></td>
+                    <td id="ms-grand-percent"><strong>85.00%</strong></td>
+                    <td id="ms-grand-remark"><strong>PASS</strong></td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <!-- Summary Cards & Grade Scale -->
+              <section class="ms-summary-footer">
+                <div class="ms-result-box">
+                  <p><strong>Percentage:</strong> <span id="ms-box-percent">85.00%</span></p>
+                  <p><strong>Overall Grade:</strong> <span id="ms-box-grade">A+</span></p>
+                  <p><strong>Result:</strong> <span id="ms-box-status">PASSED WITH DISTINCTION</span></p>
+                </div>
+                <div class="ms-grade-legend">
+                  <strong>Grading Scale:</strong><br>
+                  80%+: A+ | 70-79%: A | 60-69%: B | 50-59%: C | 33-49%: D | &lt;33%: Fail
+                </div>
+              </section>
+
+              <!-- Signatures -->
+              <footer class="ms-signatures">
+                <div class="sig-line">
+                  <span>Controller of Examinations</span>
+                </div>
+                <div class="sig-stamp">
+                  <div class="stamp-circle">AKS<br>VERIFIED</div>
+                </div>
+                <div class="sig-line">
+                  <span>Principal, Udaar Academy</span>
+                </div>
+              </footer>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: CAMPUS SETTINGS -->
+      <div id="settings-tab" class="tab-panel hidden">
+        <div class="card">
+          <h3>Institute & Portal Settings</h3>
+          <div class="form-group">
+            <label>Institute / Campus Title</label>
+            <input type="text" id="setting-institute" value="Udaar Academy Digital Hala Campus" />
+          </div>
+          <div class="form-actions">
+            <button class="primary-pill-btn" id="save-settings-btn">Update Institute Name</button>
+            <button class="outline-pill-btn" id="reset-demo-btn">Reset Default Demo Data</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

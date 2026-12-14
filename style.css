@@ -1,0 +1,1063 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #f4f5fa;
+  color: #2d2a3e;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== 1. NEUMORPHISM LOGIN FORM ==================== */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6ebf1;
+  padding: 16px;
+}
+
+.neu-card {
+  width: 100%;
+  max-width: 370px;
+  background: #ecf0f3;
+  border-radius: 32px;
+  padding: 36px 26px;
+  box-shadow: 14px 14px 24px #cbced1, -14px -14px 24px #ffffff;
+  text-align: center;
+}
+
+.neu-logo {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #ecf0f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 6px 6px 12px #cbced1, -6px -6px 12px #ffffff;
+}
+
+.neu-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e242b;
+}
+
+.neu-subtitle {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.neu-input-group {
+  display: flex;
+  align-items: center;
+  background: #ecf0f3;
+  border-radius: 25px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  box-shadow: inset 6px 6px 10px #cbced1, inset -6px -6px 10px #ffffff;
+}
+
+.neu-input-group i {
+  color: #777;
+  margin-right: 12px;
+  font-size: 15px;
+}
+
+.neu-input-group input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+  color: #333;
+}
+
+.neu-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 25px;
+  background: #55b4d4;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  box-shadow: 5px 5px 12px #b8c4cc, -5px -5px 12px #ffffff;
+  transition: 0.25s;
+}
+
+.neu-btn:hover {
+  background: #42a3c4;
+}
+
+.neu-footer {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: #777;
+}
+
+.neu-footer strong {
+  color: #333;
+  cursor: pointer;
+}
+
+.error-msg {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* ==================== 2. PURPLE & WHITE DASHBOARD ==================== */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f4f5fa;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 90;
+}
+
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #685f99 0%, #7d73b0 100%);
+  color: #ffffff;
+  padding: 24px 0 12px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: left 0.3s ease;
+  z-index: 100;
+}
+
+.sidebar-header {
+  padding-right: 16px;
+  margin-bottom: 20px;
+}
+
+.sidebar-header .small-label {
+  font-size: 12px;
+  opacity: 0.85;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.sidebar-header h1 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border-top-left-radius: 26px;
+  border-bottom-left-radius: 26px;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.menu-item i {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.menu-item .badge {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.menu-item.active {
+  background: #f4f5fa;
+  color: #4a4175;
+  font-weight: 600;
+}
+
+.menu-item.active .badge {
+  background: #685f99;
+  color: #fff;
+}
+
+.sidebar-plant {
+  margin-top: 14px;
+  text-align: center;
+  opacity: 0.9;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  padding: 12px 18px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(104, 95, 153, 0.06);
+  margin-bottom: 18px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-left h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #2c2842;
+}
+
+.icon-circle-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #f0eef8;
+  color: #685f99;
+  cursor: pointer;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f4f5fa;
+  border-radius: 25px;
+  padding: 3px 5px 3px 14px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  width: 160px;
+}
+
+.search-box button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #685f99;
+  color: #fff;
+  cursor: pointer;
+}
+
+.notif-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #f4f5fa;
+  color: #685f99;
+  position: relative;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.notif-btn .dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  background: #e966a0;
+  border-radius: 50%;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(104, 95, 153, 0.06);
+  margin-bottom: 18px;
+}
+
+.profile-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar-wrap img {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ede9f8;
+  background: #e5dff7;
+}
+
+.profile-details {
+  flex: 1;
+  min-width: 220px;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.profile-name-row h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2b2740;
+}
+
+.edit-icon-btn {
+  background: #f3f0fa;
+  border: none;
+  color: #685f99;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #555;
+}
+
+.info-list i {
+  color: #7c71b5;
+  width: 18px;
+}
+
+.quick-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.circle-social {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #7368a8;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.middle-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f5f2fc;
+  padding: 11px 14px;
+  border-radius: 14px;
+  gap: 8px;
+}
+
+.timeline-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeline-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #685f99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.status-pass { background: #67c587; }
+.status-fail { background: #e56b6f; }
+
+.score-box {
+  font-size: 28px;
+  font-weight: 700;
+  color: #685f99;
+  margin: 10px 0;
+}
+
+.grade-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-tag {
+  padding: 5px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pill-green { background: #e3f7eb; color: #279b56; }
+.pill-purple { background: #ede8fa; color: #685f99; }
+.pill-blue { background: #e3f2fd; color: #1976d2; }
+
+.purple-highlight-card {
+  background: linear-gradient(145deg, #685f99, #7d72b3);
+  color: #ffffff;
+}
+
+.purple-highlight-card h3 {
+  margin-bottom: 10px;
+}
+
+.check-list {
+  list-style: none;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.check-list i {
+  margin-right: 8px;
+  color: #f3c6e8;
+}
+
+.primary-pill-btn {
+  background: #685f99;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pink-pill-btn {
+  background: #df75b8;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.outline-pill-btn {
+  background: transparent;
+  border: 1.5px solid #d5ceeb;
+  color: #685f99;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.small-purple-btn {
+  background: #ede8fa;
+  color: #685f99;
+  border: none;
+  padding: 7px 13px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b456b;
+}
+
+.form-group input {
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #e2def0;
+  background: #faf9fd;
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+}
+
+.form-group input:focus {
+  border-color: #685f99;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #eeeaf7;
+  margin: 18px 0;
+}
+
+.marks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.mark-input-card {
+  background: #f6f4fc;
+  padding: 11px;
+  border-radius: 12px;
+}
+
+.mark-input-card label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #3f3863;
+}
+
+.mark-input-card input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #d4cde8;
+  font-size: 13.5px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.form-actions .pink-pill-btn {
+  width: auto;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.styled-table th, .styled-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #efecf7;
+}
+
+.styled-table th {
+  background: #f5f2fc;
+  color: #534a80;
+}
+
+.table-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.action-mini-btn {
+  padding: 5px 9px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+.inline-subject-form {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 18px;
+  flex-wrap: wrap;
+}
+
+.inline-subject-form input {
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #e2def0;
+}
+
+.subjects-manage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.sub-manage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f6f4fc;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* ==================== 3. COMPACT ONE-SCREEN MARKSHEET ==================== */
+.preview-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.preview-toolbar .pink-pill-btn {
+  width: auto;
+}
+
+.marksheet-paper {
+  background: #ffffff;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.ms-outer-border {
+  border: 3px double #5b4b8a;
+  padding: 4px;
+}
+
+.ms-inner-border {
+  border: 1.5px solid #d4af37;
+  padding: 14px 18px;
+  background: radial-gradient(circle at center, #ffffff 60%, #faf8ff 100%);
+}
+
+.ms-header {
+  display: grid;
+  grid-template-columns: 74px 1fr 74px;
+  align-items: center;
+  border-bottom: 2px solid #5b4b8a;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.ms-logo-box {
+  display: flex;
+  justify-content: center;
+}
+
+.ms-title-block {
+  text-align: center;
+}
+
+.ms-title-block h1 {
+  font-size: 18px;
+  color: #463773;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.ms-tagline {
+  font-size: 10.5px;
+  color: #666;
+  margin: 2px 0 5px;
+}
+
+.ms-doc-badge {
+  display: inline-block;
+  background: #5b4b8a;
+  color: #fff;
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+}
+
+.ms-photo-box {
+  display: flex;
+  justify-content: center;
+}
+
+.ms-photo-box img {
+  width: 70px;
+  height: 78px;
+  object-fit: cover;
+  border: 1.5px solid #5b4b8a;
+  border-radius: 5px;
+}
+
+.ms-student-info {
+  background: #f6f4fc;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+}
+
+.ms-info-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4px 12px;
+  margin-bottom: 3px;
+}
+
+.ms-info-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Full-Fit Table (Zero Horizontal Scroll) */
+.ms-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin-bottom: 10px;
+}
+
+.ms-table th, .ms-table td {
+  border: 1px solid #b8afd4;
+  padding: 5px 4px;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+.ms-table th:nth-child(1), .ms-table td:nth-child(1) { width: 9%; }
+.ms-table th:nth-child(2), .ms-table td:nth-child(2) { width: 29%; text-align: left; padding-left: 7px; font-weight: 600; }
+.ms-table th:nth-child(3), .ms-table td:nth-child(3) { width: 11%; }
+.ms-table th:nth-child(4), .ms-table td:nth-child(4) { width: 11%; }
+.ms-table th:nth-child(5), .ms-table td:nth-child(5) { width: 12%; }
+.ms-table th:nth-child(6), .ms-table td:nth-child(6) { width: 14%; }
+.ms-table th:nth-child(7), .ms-table td:nth-child(7) { width: 14%; }
+
+.ms-table th {
+  background: #5b4b8a;
+  color: #fff;
+  font-size: 11px;
+}
+
+.ms-total-row {
+  background: #ede9f8;
+  color: #352959;
+}
+
+.ms-total-row td:first-child {
+  text-align: center;
+}
+
+.ms-summary-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ms-result-box {
+  background: #f6f4fc;
+  border-left: 3px solid #5b4b8a;
+  padding: 6px 10px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.ms-grade-legend {
+  font-size: 10px;
+  color: #555;
+  background: #fafafa;
+  border: 1px solid #e2e2e2;
+  padding: 6px 10px;
+  border-radius: 5px;
+  line-height: 1.45;
+}
+
+.ms-signatures {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.sig-line {
+  border-top: 1.2px solid #333;
+  padding-top: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  width: 34%;
+  text-align: center;
+}
+
+.stamp-circle {
+  width: 54px;
+  height: 54px;
+  border: 1.5px dashed #5b4b8a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #5b4b8a;
+  transform: rotate(-10deg);
+  flex-shrink: 0;
+}
+
+/* ==================== MOBILE SCREEN TUNING ==================== */
+@media (max-width: 860px) {
+  .middle-grid {
+    grid-template-columns: 1fr;
+  }
+  .icon-circle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar {
+    position: fixed;
+    left: -275px;
+    top: 0;
+    bottom: 0;
+  }
+  .sidebar.open {
+    left: 0;
+  }
+  .main-content {
+    padding: 12px 10px;
+  }
+  .topbar {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1;
+  }
+  .search-box input {
+    width: 100%;
+  }
+  .card {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  .preview-toolbar button {
+    font-size: 11.5px;
+    padding: 8px 12px;
+  }
+  .marksheet-paper {
+    padding: 5px;
+  }
+  .ms-outer-border {
+    padding: 3px;
+  }
+  .ms-inner-border {
+    padding: 8px 7px;
+  }
+  .ms-header {
+    grid-template-columns: 46px 1fr 48px;
+    gap: 5px;
+    padding-bottom: 6px;
+    margin-bottom: 7px;
+  }
+  .ms-logo-box svg {
+    width: 44px;
+    height: 44px;
+  }
+  .ms-title-block h1 {
+    font-size: 11.5px;
+  }
+  .ms-tagline {
+    font-size: 8px;
+    margin: 1px 0 3px;
+  }
+  .ms-doc-badge {
+    font-size: 8px;
+    padding: 2px 7px;
+  }
+  .ms-photo-box img {
+    width: 46px;
+    height: 52px;
+  }
+  .ms-student-info {
+    padding: 6px 8px;
+    margin-bottom: 7px;
+    font-size: 9.5px;
+  }
+  .ms-info-row {
+    gap: 2px 6px;
+  }
+  .ms-table {
+    font-size: 9px;
+    margin-bottom: 7px;
+  }
+  .ms-table th {
+    font-size: 8.5px;
+    padding: 4px 2px;
+  }
+  .ms-table td {
+    padding: 3.5px 2px;
+  }
+  .ms-table th:nth-child(2), .ms-table td:nth-child(2) {
+    padding-left: 4px;
+  }
+  .ms-summary-footer {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .ms-result-box, .ms-grade-legend {
+    padding: 5px 7px;
+    font-size: 8.5px;
+  }
+  .ms-signatures {
+    margin-top: 8px;
+  }
+  .sig-line {
+    font-size: 8.5px;
+    width: 36%;
+  }
+  .stamp-circle {
+    width: 40px;
+    height: 40px;
+    font-size: 7px;
+  }
+}
+
+/* ==================== PRINT STYLES (FULL SIZE A4 PAGE) ==================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-marksheet, #printable-marksheet * {
+    visibility: visible;
+  }
+  #printable-marksheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
